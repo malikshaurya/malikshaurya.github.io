@@ -15,4 +15,18 @@ h1 {
 p {
   padding: 0 40px;
   font-size: 18px;
+}nav {
+  background: #0a1f44;
+  padding: 15px 40px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 25px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #ffb703;
 }
