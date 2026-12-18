@@ -1,37 +1,16 @@
 [
   {
-    "title": "Sorting Algorithms & Benchmark",
-    "path": "exercises/01-sorting-benchmark",
+    "title": "Bubble Sort & Benchmark",
+    "path": "01-sorting",
     "tags": ["python", "algorithms", "testing"],
-    "summary": "Insertion, merge and quick sort written from scratch, verified against Python's sorted() with edge-case and randomised tests, then timed to compare theory with measured growth.",
-    "metric": "n = 5,000 random: insertion 415 ms vs merge 9.1 ms (46x)"
-  },
-  {
-    "title": "LRU Cache with O(1) Operations",
-    "path": "exercises/02-lru-cache",
-    "tags": ["python", "data-structures", "testing"],
-    "summary": "Hash map plus doubly linked list with sentinel nodes. Includes a simulation of a skewed (Zipf) workload to show how hit rate grows with cache size.",
-    "metric": "Caching 10% of keys serves 67.5% of requests"
-  },
-  {
-    "title": "Route Planner (Dijkstra)",
-    "path": "exercises/03-route-planner",
-    "tags": ["python", "algorithms", "graphs", "cli"],
-    "summary": "Command-line shortest-route finder on a weighted city graph using a binary heap. Rejects negative weights and is cross-checked against brute-force search.",
-    "metric": "O((V + E) log V), verified against exhaustive search"
+    "summary": "My own bubble sort in Python, checked with three pytest tests against Python's sorted(), then timed on lists of 100, 1,000 and 3,000 numbers.",
+    "metric": "3x more items took about 9x longer, showing O(n²) growth"
   },
   {
     "title": "This Portfolio Website",
     "path": "docs",
-    "tags": ["web", "javascript", "accessibility"],
-    "summary": "Hand-written, framework-free site. Content is rendered from JSON, supports dark mode and keyboard navigation, and is validated automatically on every push.",
-    "metric": "No framework, no build step, about 25 KB of code"
-  },
-  {
-    "title": "LaTeX CV & Project Report",
-    "path": "cv",
-    "tags": ["latex", "documentation", "ci"],
-    "summary": "CV and academic report written in LaTeX and compiled to PDF. GitHub Actions rebuilds both on every push, so a broken source is caught immediately.",
-    "metric": "Compiled in CI on every push"
+    "tags": ["web", "javascript"],
+    "summary": "Personal website with dark mode, built with HTML, CSS and JavaScript and hosted on GitHub Pages.",
+    "metric": "Hosted free on GitHub Pages"
   }
 ]
