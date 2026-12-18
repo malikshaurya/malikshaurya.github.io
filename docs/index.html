@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shaurya Malik | Computer Science Portfolio</title>
+  <meta name="description" content="Portfolio of Shaurya Malik, computer science student applying for a working student position: projects, technical exercises and CV.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+    (function () {
+      var saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.dataset.theme = saved;
+    })();
+  </script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#top">S<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="hero-wrap">
+    <section id="top" class="hero container">
+      <div class="hero-text">
+      <p class="eyebrow">Computer Science Student · Open to working student roles</p>
+      <h1>Hi, I'm Shaurya. I build software that is <em>tested, documented and easy to maintain</em>.</h1>
+      <p class="lead">
+        I study computer science at Gisma University of Applied Sciences and enjoy turning algorithms into practical tools.
+        This site collects my projects, technical exercises and CV in one place.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="assets/cv.pdf" download>Download CV (PDF)</a>
+        <a class="btn" href="https://github.com/malikshaurya/malikshaurya.github.io">View source on GitHub</a>
+      </div>
+      </div>
+      <img class="hero-photo" src="assets/img/shaurya.jpg" alt="Portrait of Shaurya Malik" width="240" height="240">
+    </section>
+    </div>
+
+    <section id="about" class="container section">
+      <h2>About</h2>
+      <div class="about-grid">
+        <p>
+          I am a first-year B.Sc. Computer Science student in Berlin, with earlier study at
+          Heriot-Watt University Dubai and internships in web design, IT operations and business
+          development in India and the UAE. My focus is algorithms, software engineering and web development. I like problems where a clean data structure makes a
+          slow solution fast, and I care about the parts of engineering that are easy to skip:
+          tests, documentation and accessibility.
+        </p>
+        <ul class="facts">
+          <li><strong>Based in</strong> Berlin, Germany</li>
+          <li><strong>Studying</strong> B.Sc. Computer Science, Gisma University of Applied Sciences</li>
+          <li><strong>Looking for</strong> Part-time working student role</li>
+          <li><strong>Languages</strong> English, Hindi, German (elementary, learning)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills" class="container section">
+      <h2>Skills</h2>
+      <p class="section-intro">Every skill listed here is backed by code in my repository.</p>
+      <div id="skills-list" class="skills-grid">
+        <noscript><p>Enable JavaScript to see the skill matrix, or read the <a href="assets/cv.pdf">CV</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section id="projects" class="container section">
+      <h2>Projects &amp; Exercises</h2>
+      <div class="filter-bar" role="group" aria-label="Filter projects by tag">
+        <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+      </div>
+      <div id="project-grid" class="project-grid" aria-live="polite">
+        <noscript><p>Enable JavaScript to see project cards, or browse the <a href="https://github.com/malikshaurya/malikshaurya.github.io/tree/main/exercises">exercises folder on GitHub</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section id="experience" class="container section">
+      <h2>Education &amp; Experience</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when">2026 – present</span>
+          <h3>B.Sc. Computer Science · Gisma University of Applied Sciences, Berlin</h3>
+        </li>
+        <li>
+          <span class="when">Jan 2025 – Feb 2025</span>
+          <h3>Event &amp; Marketing Assistant · Heriot-Watt University, Dubai</h3>
+          <p>Helped organise the university's annual fest and ran its social media marketing.</p>
+        </li>
+        <li>
+          <span class="when">2025</span>
+          <h3>Advanced Degree Entry Programme in Computer Science · Heriot-Watt University, Dubai</h3>
+        </li>
+        <li>
+          <span class="when">Aug 2024</span>
+          <h3>Intern, Event Sales &amp; Business Development · Dubai Golf LLC, Dubai</h3>
+        </li>
+        <li>
+          <span class="when">2024</span>
+          <h3>Edexcel A Levels · Dubai Scholars, Dubai</h3>
+        </li>
+        <li>
+          <span class="when">Jun 2023 – Aug 2023</span>
+          <h3>Summer Intern, Web Design &amp; IT Operations · Hitech Enviro Solutions, Delhi</h3>
+        </li>
+        <li>
+          <span class="when">2022</span>
+          <h3>CBSE Secondary School Examination (Grade 10) · GEMS Millennium School, Sharjah</h3>
+        </li>
+      </ol>
+    </section>
+
+    <section id="contact" class="container section contact">
+      <h2>Contact</h2>
+      <p>I am happy to talk about working student opportunities.</p>
+      <ul class="contact-links">
+        <li><a href="mailto:malikshaurya2006@gmail.com">malikshaurya2006@gmail.com</a></li>
+        <li><a href="https://github.com/malikshaurya">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/shaurya-malik-33640b36b">LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>© <span id="year">2026</span> Shaurya Malik · Hand-written HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
+  </footer>
+</body>
+</html>

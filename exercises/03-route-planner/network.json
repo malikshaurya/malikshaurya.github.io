@@ -1,0 +1,18 @@
+{
+  "description": "Approximate road distances (km) between German cities, for demonstration only.",
+  "edges": [
+    ["Berlin", "Hamburg", 289],
+    ["Berlin", "Leipzig", 190],
+    ["Berlin", "Hannover", 286],
+    ["Hamburg", "Hannover", 154],
+    ["Hannover", "Cologne", 288],
+    ["Hannover", "Frankfurt", 352],
+    ["Leipzig", "Nuremberg", 281],
+    ["Leipzig", "Frankfurt", 394],
+    ["Cologne", "Frankfurt", 190],
+    ["Frankfurt", "Stuttgart", 205],
+    ["Frankfurt", "Nuremberg", 224],
+    ["Nuremberg", "Munich", 170],
+    ["Stuttgart", "Munich", 232]
+  ]
+}

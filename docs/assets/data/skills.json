@@ -1,0 +1,6 @@
+[
+  { "category": "Languages", "items": ["Python", "JavaScript (ES2020+)", "HTML5", "CSS3", "LaTeX"] },
+  { "category": "Computer Science", "items": ["Algorithms & complexity", "Data structures", "Graph algorithms", "Benchmarking"] },
+  { "category": "Engineering Practice", "items": ["Unit & randomised testing (pytest)", "Git & GitHub", "CI with GitHub Actions", "Code documentation"] },
+  { "category": "Web", "items": ["Responsive layout (Grid, Flexbox)", "Accessibility (WCAG 2.1 AA)", "GitHub Pages"] }
+]

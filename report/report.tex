@@ -1,0 +1,449 @@
+% =============================================================================
+%  Project report: Computer Science Portfolio
+%  Compile: latexmk -pdf report.tex
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{float}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\topfraction}{0.85}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+
+\definecolor{accent}{HTML}{0B6E4F}
+\AtBeginDocument{\hypersetup{pdftitle={Computer Science Portfolio Report}, pdfauthor={Shaurya Malik}}}
+\definecolor{codebg}{HTML}{F5F5F3}
+\hypersetup{colorlinks=true, linkcolor=accent, urlcolor=accent, citecolor=accent}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize, backgroundcolor=\color{codebg},
+  keywordstyle=\color{accent}\bfseries, commentstyle=\color{gray}\itshape,
+  frame=single, rulecolor=\color{codebg}, numbers=left, numberstyle=\tiny\color{gray},
+  breaklines=true, columns=fullflexible, xleftmargin=1.5em, framexleftmargin=1.5em,
+  captionpos=b, aboveskip=8pt, belowskip=4pt, showstringspaces=false
+}
+\lstdefinelanguage{JavaScript}{
+  keywords={const,let,function,return,if,async,await,new,true,false,for,of},
+  comment=[l]{//}, morecomment=[s]{/*}{*/}, morestring=[b]", morestring=[b]', morestring=[b]`
+}
+\setlist{itemsep=2pt, topsep=4pt}
+
+% ---- Edit these two lines once the repository is live ----------------------
+\newcommand{\siteurl}{https://malikshaurya.github.io}
+\newcommand{\repourl}{https://github.com/malikshaurya/malikshaurya.github.io}
+
+\title{\textbf{A Computer Science Portfolio for a Working Student Application}\\[4pt]
+       \large Design, Implementation and Critical Evaluation}
+\author{Shaurya Malik \\ \small Student ID: GH1054495 \textperiodcentered{} B201R Computer Science Lab (WS0926)\\ \small Gisma University of Applied Sciences}
+\date{18 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+  \textbf{Live portfolio website:} & \url{\siteurl} \\
+  \textbf{GitHub repository:}      & \url{\repourl} \\
+\end{tabular}
+\end{center}
+
+\begin{abstract}
+\noindent This report documents a portfolio built to support an application for a working
+student position. The portfolio has three parts: a hand-written static website hosted on
+GitHub Pages, a LaTeX CV, and three tested Python exercises on algorithms and data
+structures. Every part lives in one public repository with continuous integration (CI).
+The report explains how the website and repository are structured, justifies the main
+design decisions with technical reasoning and measurements, describes the tools used,
+and evaluates the strengths and weaknesses of the result.
+\end{abstract}
+
+% =============================================================================
+\section{Introduction and Goals}
+A hiring manager reviewing a student portfolio has limited time and needs evidence, not
+claims. I therefore set four goals that guided every later decision:
+
+\begin{enumerate}[label=\textbf{G\arabic*}]
+  \item \textbf{Evidence over assertion.} Every skill on the site should link to code
+        that demonstrates it, and every performance claim should come with a measurement.
+  \item \textbf{Fast to review.} A reader should find the CV and the best project
+        within one scroll and one click, on desktop or phone.
+  \item \textbf{Professional engineering practice.} The repository itself should show
+        testing, documentation and automation, because these are what a team expects
+        from a working student on day one.
+  \item \textbf{Maintainable by one person.} Adding a project should take minutes and
+        should not require a build tool or framework knowledge.
+\end{enumerate}
+
+% =============================================================================
+\section{Structure of the Portfolio}
+
+\subsection{Website}
+The website is a single page with five sections that follow the order in which a
+recruiter usually reads a CV: \emph{About}, \emph{Skills}, \emph{Projects \& Exercises},
+\emph{Education \& Experience} and \emph{Contact} (\cref{fig:site}). A sticky navigation
+bar links to each section, and the two most important actions, \emph{Download CV} and
+\emph{View source on GitHub}, sit directly in the opening (``hero'') section, which
+serves G2. Each project card shows tags, a one-sentence summary, one measured result and
+links to its code and write-up on GitHub.
+
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}[b]{0.52\textwidth}
+    \includegraphics[width=\textwidth,trim=0 600 0 0,clip]{figures/desktop.png}
+    \caption{Desktop, light theme}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.2\textwidth}
+    \includegraphics[width=\textwidth]{figures/mobile.png}
+    \caption{Mobile (390\,px)}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \includegraphics[width=\textwidth,trim=0 0 400 0,clip]{figures/dark.png}
+    \caption{Dark theme}
+  \end{subfigure}
+  \caption{The portfolio website at different screen sizes and colour themes.}
+  \label{fig:site}
+\end{figure}
+
+\subsection{Repository}
+The repository separates \emph{what is published} from \emph{what is evidence}
+(\cref{lst:tree}). Only the \texttt{docs/} folder is served by GitHub Pages; everything
+else is source material a reviewer can inspect.
+
+\begin{lstlisting}[language={}, caption={Top-level layout of the repository.}, label={lst:tree}, numbers=none]
+.
+|-- docs/                     website served by GitHub Pages
+|   |-- index.html            page structure (semantic HTML)
+|   `-- assets/
+|       |-- css/style.css     design tokens, themes, responsive layout
+|       |-- js/main.js        renders JSON content, theme toggle, filters
+|       |-- data/*.json       projects and skills: the only files edited for content
+|       `-- cv.pdf            compiled CV
+|-- cv/cv.tex                 LaTeX source of the CV
+|-- report/report.tex         LaTeX source of this report
+|-- exercises/                one folder per exercise: README, code, tests/
+|   |-- 01-sorting-benchmark/
+|   |-- 02-lru-cache/
+|   `-- 03-route-planner/
+|-- .github/workflows/ci.yml  tests, HTML validation, LaTeX build
+|-- requirements-dev.txt      pinned test dependencies
+`-- README.md, LICENSE
+\end{lstlisting}
+
+Each exercise folder has the same shape: a \texttt{README.md} with goal, design,
+results and limitations; the implementation; a script that produces the reported
+numbers; and a \texttt{tests/} folder. This consistency means a reviewer who has read
+one exercise knows where to look in the others.
+
+% =============================================================================
+\section{Design Decisions and Justification}
+
+\subsection{Hand-written static site instead of a framework or generator}
+I considered three options: a React single-page application, a static site generator
+such as Jekyll (GitHub Pages' default), and plain HTML, CSS and JavaScript.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+ & \textbf{React SPA} & \textbf{Jekyll theme} & \textbf{Plain HTML/CSS/JS (chosen)} \\
+\midrule
+Build step        & Required (Node toolchain) & Required (Ruby, or GitHub's build) & None \\
+Code is my own    & Partly (framework)        & Mostly theme author's               & Entirely \\
+Shipped code      & Framework runtime added to every page load     & Theme-dependent                     & 25\,KB of code (9\,KB gzipped) \\
+Shows fundamentals& Hides DOM and CSS         & Hides layout                        & Shows them directly \\
+\bottomrule
+\end{tabularx}
+\caption{Options considered for the website.}
+\label{tab:options}
+\end{table}
+
+The deciding factor was G3 combined with the assignment rule that the implementation
+must be my own. A theme would make most of the visible design someone else's work, and a
+framework would add a toolchain whose complexity the content does not need: the site has
+one page and no server-side state. Plain files also remove a whole class of failure: there
+is no build that can break, and the site works on any static host. The cost of this choice
+is discussed in \cref{sec:weak}.
+
+\subsection{Content as data: JSON plus a small renderer}
+Projects and skills are stored in \texttt{projects.json} and \texttt{skills.json} and
+rendered by \texttt{main.js}. This separates content from presentation, the same principle
+as the Model--View split, and serves G4: adding a project means adding one JSON object, and
+the card and its filter appear automatically. \Cref{lst:render} shows the core of the
+renderer.
+
+\begin{lstlisting}[language=JavaScript, caption={Rendering a project card from JSON (abridged from \texttt{main.js}).}, label={lst:render}]
+function escapeHtml(value) {               // JSON is data, never markup
+  return String(value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+}
+function projectCard(project) {
+  const codeUrl = `${REPO_URL}/tree/main/${project.path}`;
+  return `<article class="card" data-tags="${escapeHtml(project.tags.join(" "))}">
+            <h3>${escapeHtml(project.title)}</h3> ... </article>`;
+}
+\end{lstlisting}
+
+Two details are deliberate. First, every value is escaped before it is inserted into the
+page. The JSON is my own, so the risk is small today, but escaping by default prevents a
+cross-site scripting bug if the data source ever changes. Second, filter chips are created
+only for tags that appear on at least two projects. My first version created one chip per
+tag, which produced 13 chips for five cards; on a phone they filled more of the screen than
+the first project card. A filter that matches a single card does not help the user narrow
+anything down, so the rule reduced the bar to three useful chips.
+
+The trade-off is that content is invisible without JavaScript and to crawlers that do not
+run it. I mitigated this with \texttt{<noscript>} fallbacks that link to the CV and to the
+repository, and the static sections (About, Experience, Contact) do not depend on scripts.
+
+\subsection{Visual design and accessibility}
+The page opens with a portrait and a short headline, so a reviewer sees who the applicant
+is before any detail. Colour is used to organise rather than decorate: four tones (green,
+indigo, amber, rose) are assigned to repeated items by position with \texttt{:nth-child}, so
+neighbouring skill groups, project cards and timeline entries are always distinguishable,
+and a soft gradient behind the hero section gives the page some character without reducing
+text contrast. System fonts avoid a web-font download and look native on every operating
+system. All colours are defined once as CSS custom properties (``design
+tokens''~\cite{mdn}), so the dark theme overrides about a dozen variables rather than
+individual rules. Each card reads its tone from a single \texttt{--tone} variable, so
+adding a fifth colour would change one line, not every component.
+
+Accessibility was treated as a requirement, not a feature, because it is also a proxy for
+code quality. Concretely:
+\begin{itemize}
+  \item \textbf{Contrast.} I computed WCAG~2.1~\cite{wcag} contrast ratios for every text/background
+        pair. All pass level AA (4.5:1); for example body text is 16.3:1, muted text 6.3:1,
+        and the weakest tone (amber on white) 5.0:1.
+  \item \textbf{Keyboard and screen readers.} A skip link, visible focus outlines, semantic
+        landmarks (\texttt{header}, \texttt{nav}, \texttt{main}, \texttt{footer}), and
+        \texttt{aria-pressed}/\texttt{aria-expanded} states on the filter and menu buttons.
+  \item \textbf{User preferences.} The theme follows the operating system
+        (\texttt{prefers-color-scheme}) unless the visitor chooses otherwise, and animations
+        are disabled for visitors who set \texttt{prefers-reduced-motion}.
+\end{itemize}
+
+Testing the dark theme exposed a real bug. The primary button's text colour was set for an
+explicitly chosen dark theme, but not for the case where dark mode comes from the operating
+system, which left white text on a light green background. I fixed it by introducing an
+\texttt{--on-accent} token, so text on an accent background always takes its colour from
+the active theme. This is a small example of why tokens beat per-rule overrides: the bug
+existed precisely where I had bypassed them.
+
+\subsection{Technical exercises: chosen to show depth, not breadth}
+I chose three exercises that each pair an implementation with evidence:
+\begin{itemize}
+  \item \textbf{Sorting benchmark.} Insertion, merge and quick sort from scratch, verified
+        against Python's \texttt{sorted()} and then timed. It tests whether theory predicts
+        practice.
+  \item \textbf{LRU cache.} A hash map plus doubly linked list gives O(1) \texttt{get} and
+        \texttt{put}. A plain list would make ``move to front'' O($n$). Sentinel nodes remove
+        empty-list special cases.
+  \item \textbf{Route planner.} Dijkstra's algorithm with a binary heap and lazy deletion,
+        because Python's \texttt{heapq} has no decrease-key operation. Negative weights are
+        rejected up front, since Dijkstra would otherwise return wrong answers silently.
+\end{itemize}
+These map onto topics that come up in technical interviews and in daily engineering
+(complexity, caching, graphs), and each is small enough for a reviewer to read in five
+minutes.
+
+\subsection{Repository practice and automation}
+A GitHub Actions workflow runs on every push with three jobs: the Python test suite with
+coverage, HTML validation with \texttt{html-validate} plus a JSON parse check, and
+compilation of both LaTeX documents. CI turns quality claims in the README into checks that
+anyone can see, through the status badge, and stops a broken page or CV from being
+published unnoticed. Test dependencies are pinned in \texttt{requirements-dev.txt} so that
+results are reproducible.
+
+\subsection{The CV}
+The CV is a single A4 page in a single column. Single-column layouts are read in the
+correct order by applicant tracking systems, and \verb|\pdfgentounicode=1| makes the PDF
+text machine-readable. Two custom commands, \verb|\entry| and \verb|\project|, guarantee that
+every entry is formatted identically, which is the main practical advantage of LaTeX over a
+word processor. The CV shares the website's colours and photo, so the two read as one
+application. The photo follows German application conventions; the coloured header is a
+simple box with real text, so it does not affect machine readability.
+
+% =============================================================================
+\section{Tools and Technologies}
+I selected tools that are standard in industry, free, and transparent enough that a reviewer can
+reproduce every result from the repository alone.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+\textbf{Tool} & \textbf{Purpose and reason for choice} \\
+\midrule
+HTML5, CSS3       & Semantic structure; Grid and Flexbox for layout without a CSS framework. \\
+JavaScript (ES2020)& Rendering and interactions; native \texttt{fetch}, no libraries or dependencies. \\
+Python 3          & Exercises; readable for reviewers and has a strong testing ecosystem. \\
+pytest, pytest-cov& Parametrised and randomised tests~\cite{pytest}; line-coverage reporting. \\
+LaTeX (pdfLaTeX)  & CV and report; consistent typography, reusable commands, version-controllable text. \\
+Git and GitHub    & Version control and public evidence of the development history. \\
+GitHub Pages      & Free HTTPS hosting directly from the \texttt{docs/} folder~\cite{pages}; no server to maintain. \\
+GitHub Actions    & CI~\cite{actions}: tests, HTML validation and LaTeX compilation on every push. \\
+html-validate     & Catches invalid or non-recommended HTML before it is published. \\
+Headless Chrome   & Screenshots at different sizes and themes for visual checks (\cref{fig:site}). \\
+\bottomrule
+\end{tabularx}
+\caption{Tools used and why.}
+\end{table}
+
+% =============================================================================
+\section{Evaluation}
+
+\subsection{Correctness and quality checks}
+\Cref{tab:checks} summarises the objective checks run on the final version.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Check} & \textbf{Result} \\
+\midrule
+Automated tests (all exercises)              & 43 passed, 0 failed \\
+Line coverage (exercises)                    & 98\% \\
+HTML validation (\texttt{html-validate})     & 0 errors (2 fixed during development) \\
+Minimum text contrast ratio (WCAG AA $\geq$ 4.5) & 5.0:1 \\
+Website code and data (excluding photo)      & 25\,KB (9\,KB gzipped), 7 requests \\
+CV length                                    & 1 page \\
+\bottomrule
+\end{tabular}
+\caption{Objective quality checks.}
+\label{tab:checks}
+\end{table}
+
+The tests deserve a comment because their design matters more than their number. Beyond
+hand-picked edge cases (empty, single item, duplicates, reverse-sorted, negatives), the
+sorting tests compare each algorithm with Python's built-in sort on 200 random lists, and
+the route-planner tests compare Dijkstra with an exhaustive search over all simple paths.
+Using an independent oracle is stronger than checking a handful of expected outputs that
+I computed myself, since I could have made the same mistake in both. The uncovered 2\% is
+the command-line entry point of the route planner, which I checked manually but did not
+test automatically.
+
+\subsection{Empirical results: does theory match practice?}
+\Cref{tab:bench} shows the sorting benchmark (best of five runs, fixed random seed).
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Algorithm} & \textbf{Input} & $n=100$ & $n=1{,}000$ & $n=5{,}000$ \\
+\midrule
+Insertion sort & random & 0.19 & 14.39 & 415.33 \\
+Merge sort     & random & 0.11 & 1.50  & 9.07 \\
+Quick sort     & random & 0.09 & 1.29  & 7.62 \\
+Built-in \texttt{sorted} & random & 0.00 & 0.08 & 0.66 \\
+\midrule
+Insertion sort & sorted & 0.01 & 0.10 & 0.55 \\
+Merge sort     & sorted & 0.11 & 1.06 & 5.99 \\
+Quick sort     & sorted & 0.07 & 0.91 & 5.55 \\
+Built-in \texttt{sorted} & sorted & 0.00 & 0.00 & 0.02 \\
+\bottomrule
+\end{tabular}
+\caption{Sorting times in milliseconds, measured on my own PC.}
+\label{tab:bench}
+\end{table}
+
+Going from $n=1{,}000$ to $n=5{,}000$ multiplies insertion sort's time by about 29, close
+to the factor of 25 predicted by O($n^2$); merge and quick sort grow by about 6, consistent
+with O($n \log n$)~\cite{clrs}. Two results are more interesting than the confirmation. Insertion sort
+is the fastest of my implementations on already-sorted data (0.55\,ms against
+5.55\,ms for quick sort at $n=5{,}000$), which explains why production
+hybrids such as Timsort use it for short runs. And Python's built-in sort is still more than
+ten times faster than my best version (0.66\,ms against 7.62\,ms at $n=5{,}000$), because it is optimised C code. The exercise
+therefore shows both that I understand the theory and that I would not replace a standard
+library function with my own in production.
+
+For the LRU cache, a simulation of 100,000 requests over 1,000 keys with a skewed (Zipf)
+distribution gave hit rates of 30.6\%, 56.9\%, 67.5\% and 80.8\% for capacities of 1\%,
+5\%, 10\% and 25\% of the keys. A small cache absorbs most traffic, but returns diminish
+quickly, which is the practical argument for sizing caches by measurement rather than
+intuition.
+
+\subsection{Strengths}
+\begin{itemize}
+  \item \textbf{Every claim is verifiable.} Skills link to code, project cards show measured
+        results, and CI makes test and build status public (G1, G3).
+  \item \textbf{Fast and robust.} With no framework and 9\,KB of compressed code, the site
+        loads quickly on slow connections and has no build step that can fail (G2, G4).
+  \item \textbf{Accessible by construction.} Contrast, keyboard support and user
+        preferences were designed in and checked, not added afterwards.
+  \item \textbf{Consistent and documented repository.} Every exercise follows the same
+        structure and README template, including an honest \emph{Limitations} section.
+\end{itemize}
+
+\subsection{Weaknesses}\label{sec:weak}
+\begin{itemize}
+  \item \textbf{Limited scope of projects.} The exercises show algorithmic depth but are
+        small and self-contained. There is no team project, database, or deployed back-end,
+        which an employer may value more than algorithms.
+  \item \textbf{Client-side rendering of key content.} Projects and skills need JavaScript.
+        The \texttt{<noscript>} fallback is functional but basic, and some search engines
+        may not index the project cards. Generating the HTML at build time would remove
+        this weakness but reintroduce a build step.
+  \item \textbf{Manual CV synchronisation.} CI compiles the CV, but the PDF served by the
+        website is copied into \texttt{docs/} by hand, so the two can drift apart.
+  \item \textbf{No automated browser tests.} JavaScript behaviour (filters, theme toggle,
+        mobile menu) was checked manually and with screenshots, not with an end-to-end test.
+  \item \textbf{Single-page design scales poorly.} With more than about eight projects the
+        page would become long; dedicated project pages would then be needed.
+\end{itemize}
+
+% =============================================================================
+\section{Future Work}
+In priority order, based on the weaknesses above:
+\begin{enumerate}
+  \item \textbf{Add a full-stack project}, for example a small REST API with a database
+        and authentication, to show skills beyond algorithms.
+  \item \textbf{Publish the CV automatically} by letting the CI workflow copy the freshly
+        compiled PDF into the site, so the website and source can never disagree.
+  \item \textbf{Add end-to-end tests} with Playwright for the filter, theme toggle and menu,
+        and a Lighthouse CI check that fails the build if performance or accessibility drops.
+  \item \textbf{Pre-render project cards at build time} with a short Python script, keeping
+        JSON as the source but serving complete HTML to every visitor and crawler.
+  \item \textbf{Add a German version} of the site and CV, given the language of the target
+        job market.
+\end{enumerate}
+
+% =============================================================================
+\section{Conclusion}
+The portfolio meets its four goals: it presents evidence rather than claims, it is quick to
+review on any device, it demonstrates professional practice through testing, documentation
+and CI, and it can be extended by editing a single data file. The most valuable lessons
+came from measurement: benchmarking confirmed complexity theory but also showed the limits
+of hand-written code, and screenshot testing revealed a contrast bug that reading the CSS
+had not. The clearest next step is a larger, full-stack project, which would turn a
+portfolio that shows sound fundamentals into one that also shows how I work on a realistic
+system.
+
+% =============================================================================
+\begin{thebibliography}{9}\small
+\bibitem{wcag} W3C (2018). \emph{Web Content Accessibility Guidelines (WCAG) 2.1}.
+  \url{https://www.w3.org/TR/WCAG21/}
+\bibitem{pages} GitHub Docs. \emph{About GitHub Pages}.
+  \url{https://docs.github.com/en/pages}
+\bibitem{actions} GitHub Docs. \emph{Understanding GitHub Actions}.
+  \url{https://docs.github.com/en/actions}
+\bibitem{mdn} MDN Web Docs. \emph{CSS custom properties} and \emph{prefers-color-scheme}.
+  \url{https://developer.mozilla.org/}
+\bibitem{clrs} Cormen, T.\,H., Leiserson, C.\,E., Rivest, R.\,L. and Stein, C. (2022).
+  \emph{Introduction to Algorithms}, 4th ed. MIT Press.
+\bibitem{pytest} pytest documentation. \url{https://docs.pytest.org/}
+\end{thebibliography}
+
+\end{document}

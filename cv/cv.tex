@@ -1,0 +1,133 @@
+% =============================================================================
+%  CV of Shaurya Malik
+%  Single-column layout chosen for applicant tracking systems (ATS): text is
+%  selectable in reading order and there are no tables or text boxes.
+%  Compile: latexmk -pdf cv.tex
+% =============================================================================
+\documentclass[10pt,a4paper]{article}
+
+% ---- Packages ----------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.6cm,top=1.1cm,bottom=1.1cm]{geometry}
+\usepackage{titlesec}          % section heading style
+\usepackage{enumitem}          % compact bullet lists
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{microtype}         % better justification and spacing
+\usepackage{graphicx}
+
+\definecolor{accent}{HTML}{0B6E4F}   % same accent colours as the website
+\definecolor{indigo}{HTML}{4338CA}
+\pagestyle{empty}
+\hypersetup{pdftitle={CV of Shaurya Malik}, pdfauthor={Shaurya Malik}}
+\setlength{\parindent}{0pt}
+\pdfgentounicode=1                   % makes the PDF text machine-readable (ATS)
+
+% ---- Section style: small caps heading with a rule underneath ----------------
+\titleformat{\section}{\large\scshape\bfseries\color{indigo}}{}{0pt}{}[\vspace{-6pt}\color{accent}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+
+% ---- Reusable commands keep every entry formatted identically ---------------
+% \entry{Title}{Dates}{Organisation}{Location}
+\newcommand{\entry}[4]{%
+  \textbf{#1} \hfill #2\\
+  \textit{#3} \hfill \textit{#4}\par\vspace{-3pt}}
+% \edu{Qualification}{Institution, Location}{Dates}: one line per qualification
+\newcommand{\edu}[3]{\textbf{#1} \hfill #3\\ \textit{#2}\par\vspace{3pt}}
+% \project{Name}{Technologies}{Link}
+\newcommand{\project}[3]{%
+  \textbf{#1} $\vert$ \textit{#2} \hfill \href{#3}{\small\color{accent}Code}\par\vspace{-3pt}}
+
+\setlist[itemize]{leftmargin=1.2em, itemsep=1pt, topsep=2pt, after=\vspace{4pt}, label=\textbullet}
+
+% =============================================================================
+\begin{document}
+
+% ---- Header ------------------------------------------------------------------
+% Coloured header band with photo (a photo is customary on German CVs).
+\noindent\colorbox{accent}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+    \vspace{8pt}
+    \begin{minipage}[c]{2.3cm}
+      \includegraphics[width=2.2cm]{photo.png}
+    \end{minipage}\hspace{10pt}%
+    \begin{minipage}[c]{\dimexpr\textwidth-2.3cm-10pt\relax}
+      \color{white}
+      {\Huge\bfseries Shaurya Malik}\\[5pt]
+      {\large Computer Science Student \textperiodcentered{} Seeking a Working Student Position}\\[6pt]
+      \small
+      \href{mailto:malikshaurya2006@gmail.com}{malikshaurya2006@gmail.com} \quad$\vert$\quad
+      \href{tel:+491791747730}{+49 179 1747730}\\[2pt]
+      \href{https://malikshaurya.github.io}{malikshaurya.github.io} \quad$\vert$\quad
+      \href{https://github.com/malikshaurya}{github.com/malikshaurya} \quad$\vert$\quad
+      \href{https://www.linkedin.com/in/shaurya-malik-33640b36b}{linkedin.com/in/shaurya-malik-33640b36b}
+    \end{minipage}
+    \vspace{8pt}
+  \end{minipage}}
+\vspace{2pt}
+
+% ---- Profile -----------------------------------------------------------------
+\section{Profile}
+First-year Computer Science student at Gisma University of Applied Sciences, Berlin,
+with hands-on experience in Python, algorithms and web development, and internships in
+web design, IT operations and business development in India and the UAE. I write tested,
+documented code and verify performance claims with measurements. Looking for a working
+student role where I can contribute to a software team while completing my degree.
+
+% ---- Education ---------------------------------------------------------------
+\section{Education}
+\edu{B.Sc. Computer Science (Year 1)}{Gisma University of Applied Sciences, Berlin, Germany}{2026 -- present}
+\edu{Advanced Degree Entry Programme in Computer Science}{Heriot-Watt University, Dubai, UAE}{2025}
+\edu{Edexcel A Levels}{Dubai Scholars, Dubai, UAE}{2024}
+\edu{Secondary School Examination (CBSE, Grade 10)}{GEMS Millennium School, Sharjah, UAE}{2022}
+
+% ---- Projects ----------------------------------------------------------------
+\section{Selected Projects}
+\project{Portfolio Website}{HTML, CSS, JavaScript, GitHub Pages, GitHub Actions}{https://github.com/malikshaurya/malikshaurya.github.io/tree/main/docs}
+\begin{itemize}
+  \item Framework-free, data-driven site (about 25\,KB of code) with dark mode,
+        keyboard navigation and automated HTML validation in CI.
+\end{itemize}
+\project{Sorting Algorithms \& Benchmark}{Python, pytest}{https://github.com/malikshaurya/malikshaurya.github.io/tree/main/exercises/01-sorting-benchmark}
+\begin{itemize}
+  \item Implemented three sorts from scratch and confirmed O($n^2$) vs.\ O($n\log n$)
+        growth empirically: 46$\times$ speed-up of merge sort over insertion sort at $n=5{,}000$.
+\end{itemize}
+\project{LRU Cache}{Python, data structures}{https://github.com/malikshaurya/malikshaurya.github.io/tree/main/exercises/02-lru-cache}
+\begin{itemize}
+  \item O(1) cache built from a hash map and doubly linked list; simulation shows that
+        caching 10\% of keys serves 67.5\% of requests under a skewed workload.
+\end{itemize}
+\project{Route Planner}{Python, graph algorithms, CLI}{https://github.com/malikshaurya/malikshaurya.github.io/tree/main/exercises/03-route-planner}
+\begin{itemize}
+  \item Dijkstra's algorithm with a binary heap; correctness cross-checked against
+        brute-force search. 43 automated tests across all exercises, 98\% line coverage.
+\end{itemize}
+
+% ---- Experience --------------------------------------------------------------
+\section{Experience}
+\entry{Event \& Marketing Assistant (Annual University Fest)}{Jan 2025 -- Feb 2025}{Heriot-Watt University}{Dubai, UAE}
+\begin{itemize}
+  \item Helped organise the university's annual fest and ran marketing activities on social media channels.
+\end{itemize}
+\entry{Intern, Event Sales \& Business Development}{Aug 2024}{Dubai Golf LLC}{Dubai, UAE}
+\vspace{5pt}
+\vspace{3pt}
+\entry{Summer Intern, Web Design \& IT Operations}{Jun 2023 -- Aug 2023}{Hitech Enviro Solutions}{Delhi, India}
+
+
+% ---- Skills ------------------------------------------------------------------
+\section{Skills}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+  \textbf{Programming} & Python, JavaScript, HTML, CSS, LaTeX \\
+  \textbf{Concepts}    & Algorithms \& complexity, data structures, graph algorithms, testing \\
+  \textbf{Tools}       & Git, GitHub, GitHub Actions, pytest, VS Code, Linux command line \\
+  \textbf{Web}         & Web design, responsive layout, accessibility (WCAG 2.1 AA), GitHub Pages \\
+  \textbf{Professional}& Team management, digital marketing, negotiation, critical thinking \\
+  \textbf{Languages}   & English, Hindi, German (elementary, currently learning) \\
+\end{tabularx}
+
+\end{document}
